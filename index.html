@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Microprocesador</title>
+    <link rel="stylesheet" href="./src/style.css">
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <h1>SIMULADOR DE MICROPROCESADOR BÁSICO</h1>
+            <div class="main-controls">
+                <button id="btn-reset" class="btn btn-secondary">RESETEAR</button>
+                <div class="clock-control">
+                    <span class="label">CLK</span>
+                    <button id="btn-run" class="btn btn-primary">EJECUTAR</button>
+                    <button id="btn-step" class="btn btn-accent">PASO A PASO</button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="app-nav">
+            <button class="nav-btn active" data-tab="ram">PROCESADOR</button>
+            <button class="nav-btn" data-tab="help">AYUDA / ISA</button>
+        </nav>
+
+        <main>
+            <div id="tab-ram" class="tab-content active">
+                <div class="main-grid">
+                    <section class="ram-section panel">
+                        <h2>MEMORIA RAM</h2>
+                        <div class="table-container">
+                            <table id="ram-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nº Instr</th>
+                                        <th>Instrucción</th>
+                                        <th>Parámetro 1</th>
+                                        <th>Parámetro 2</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ram-body">
+                                    <!-- JS will populate this -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="pc-display">
+                            Contador de programa: <span id="pc-value">0</span>
+                        </div>
+                    </section>
+
+                    <section class="cpu-section panel">
+                        <div class="cpu-diagram">
+                            <div class="uc-box box">
+                                <h3>U.C.</h3>
+                                <span>UNIDAD DE CONTROL</span>
+                            </div>
+
+                            <div class="cpu-main-stack">
+                                <div class="reg-row-top">
+                                    <div class="reg-box" data-reg="Registro1">
+                                        <label>Registro1</label>
+                                        <div class="val">0</div>
+                                    </div>
+                                    <div class="reg-box" data-reg="Registro2">
+                                        <label>Registro2</label>
+                                        <div class="val">0</div>
+                                    </div>
+                                </div>
+
+                                <div class="alu-container">
+                                    <div class="alu-shape">
+                                        <span class="alu-label">A.L.U.</span>
+                                    </div>
+                                </div>
+
+                                <div class="reg-row-bottom">
+                                    <div class="reg-box" data-reg="Acumulador">
+                                        <label>Acumulador</label>
+                                        <div class="val">0</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="other-registers">
+                                <div class="reg-box" data-reg="Contador">
+                                    <label>Contador</label>
+                                    <div class="val">0</div>
+                                </div>
+                                <div class="reg-box status" data-reg="Estado">
+                                    <label>Estado</label>
+                                    <div class="val">0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <aside class="io-section">
+                        <div class="io-panel panel">
+                            <h2>ENTRADA</h2>
+                            <div class="io-grid" id="input-grid">
+                                <!-- Inputs -->
+                            </div>
+                        </div>
+                        <div class="io-panel panel">
+                            <h2>SALIDA</h2>
+                            <div class="io-grid" id="output-grid">
+                                <!-- Outputs -->
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+            <div id="tab-help" class="tab-content">
+                <section class="help-section panel">
+                    <h2>SET DE INSTRUCCIONES (ISA)</h2>
+                    <div class="help-grid">
+                        <div class="help-card">
+                            <h3>Mover [Origen], [Destino]</h3>
+                            <p>Permite mover un dato desde un lugar a otro.</p>
+                            <ul>
+                                <li><strong>Origen:</strong> Registro1, Registro2, Acumulador, Contador, Estado,
+                                    Entradas o un Número.</li>
+                                <li><strong>Destino:</strong> Registro1, Registro2, Contador, Salidas.</li>
+                            </ul>
+                        </div>
+                        <div class="help-card">
+                            <h3>Sumar</h3>
+                            <p>Suma el contenido del <strong>Registro1</strong> y el <strong>Registro2</strong>. El
+                                resultado se coloca en el <strong>Acumulador</strong>.</p>
+                            <p><small>* Pone el registro de estado a 0 siempre.</small></p>
+                        </div>
+                        <div class="help-card">
+                            <h3>Restar</h3>
+                            <p>Resta <strong>Registro1 - Registro2</strong>. El resultado se coloca en el
+                                <strong>Acumulador</strong>.</p>
+                            <p><small>* Estado = 1 si el resultado es negativo, 0 si es positivo o cero.</small></p>
+                        </div>
+                        <div class="help-card">
+                            <h3>Incrementar</h3>
+                            <p>Incrementa el valor del <strong>Contador</strong> en 1.</p>
+                        </div>
+                        <div class="help-card">
+                            <h3>Saltar [Línea]</h3>
+                            <p>Salto incondicional a la línea de memoria indicada en el Parámetro 1.</p>
+                        </div>
+                        <div class="help-card">
+                            <h3>Saltar Igual [Dato], [Línea]</h3>
+                            <p>Salta a la instrucción si el <strong>Contador</strong> es igual al Dato. Si no, pasa a la
+                                siguiente.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>
